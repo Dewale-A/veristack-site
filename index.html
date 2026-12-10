@@ -1,1274 +1,279 @@
 <!DOCTYPE html>
-<!--
-  ==================== GO-LIVE WIRE-UP CHECKLIST ====================
-  Before publishing this page, replace 2 placeholders (free accounts, ~10 min):
-
-  1) BOOKING LINK (appears 4x): find/replace  YOUR-CAL-HANDLE
-     - Create free booking page at https://cal.com
-     - Make a 30-min event type named e.g. "readiness-call"
-     - Final URL should look like: https://cal.com/wale-aderonmu/readiness-call
-
-  2) LEAD FORM (appears 1x): find/replace  YOUR_FORM_ID
-     - Create free form at https://formspree.io (50 submissions/mo free)
-     - Paste its endpoint ID into the form action near the "Readiness Checklist" section
-
-  Optional: point analytics (Plausible/GA) and verify the gated checklist PDF is hosted.
-  ==================================================================
--->
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VeriStack | AI Governance & Agent Systems for Financial Services</title>
-    <meta name="description" content="VeriStack helps financial institutions and businesses deploy AI systems with governance, compliance, and audit trails built in from day one.">
-    <meta property="og:title" content="VeriStack | Innovate Boldly. Scale Securely.">
-    <meta property="og:description" content="AI governance and autonomous agent systems consulting for financial services.">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://veristack.ca">
-    <meta property="og:image" content="https://veristack.ca/logo.png">
-    <meta name="twitter:card" content="summary">
-    <link rel="icon" type="image/png" href="logo.png">
-    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --navy-900: #0f1d35;
-            --navy-800: #1a1a3e;
-            --navy-700: #0f3460;
-            --navy-600: #213b6a;
-            --gold: #d4af37;
-            --gold-soft: #eed58a;
-            --teal: #2ecbab;
-            --warm-white: #faf8f5;
-            --paper: #f3efe8;
-            --ink: #1b2433;
-            --text: #3c4a5f;
-            --muted: #6a778d;
-            --border: #d9cfbf;
-            --white: #ffffff;
-            --serif: 'DM Serif Display', Georgia, serif;
-            --sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-            --radius-lg: 20px;
-            --radius-md: 12px;
-            --radius-sm: 8px;
-            --shadow-1: 0 18px 45px rgba(8, 20, 41, 0.2);
-            --shadow-2: 0 12px 30px rgba(16, 24, 40, 0.08);
-            --gold-line: linear-gradient(90deg, rgba(212, 175, 55, 0), rgba(212, 175, 55, 0.95), rgba(212, 175, 55, 0));
-        }
-
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-
-        html { scroll-behavior: smooth; }
-
-        body {
-            font-family: var(--sans);
-            font-size: 16px;
-            line-height: 1.7;
-            color: var(--text);
-            background: var(--warm-white);
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-        }
-
-        a { color: inherit; }
-
-        .container {
-            width: min(1140px, 100% - 48px);
-            margin: 0 auto;
-        }
-
-        .gold-divider {
-            width: 180px;
-            height: 3px;
-            border: 0;
-            margin: 1rem auto 0;
-            background: var(--gold-line);
-        }
-
-        header {
-            position: fixed;
-            inset: 0 0 auto 0;
-            z-index: 1000;
-            backdrop-filter: blur(12px);
-            background: rgba(15, 29, 53, 0.88);
-            border-bottom: 1px solid rgba(212, 175, 55, 0.25);
-        }
-
-        nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            min-height: 78px;
-            gap: 1rem;
-        }
-
-        .logo {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.65rem;
-            text-decoration: none;
-        }
-
-        .logo img {
-            width: 36px;
-            height: 36px;
-            object-fit: contain;
-        }
-
-        .logo span {
-            font-size: 1.22rem;
-            color: var(--warm-white);
-            font-weight: 700;
-            letter-spacing: -0.01em;
-        }
-
-        .nav-links {
-            list-style: none;
-            display: flex;
-            align-items: center;
-            gap: 1.5rem;
-        }
-
-        .nav-links a {
-            text-decoration: none;
-            color: rgba(250, 248, 245, 0.9);
-            font-size: 0.9rem;
-            font-weight: 500;
-            transition: color 0.2s ease;
-        }
-
-        .nav-links a:hover,
-        .nav-links a:focus-visible {
-            color: var(--gold-soft);
-        }
-
-        .nav-cta {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            padding: 0.58rem 1.2rem;
-            border-radius: 999px;
-            border: 1px solid rgba(212, 175, 55, 0.8);
-            background: rgba(212, 175, 55, 0.14);
-            color: var(--warm-white) !important;
-            font-weight: 600;
-        }
-
-        .hero {
-            position: relative;
-            overflow: hidden;
-            padding: 156px 0 102px;
-            color: var(--warm-white);
-            background:
-                radial-gradient(circle at 8% 12%, rgba(212, 175, 55, 0.22), transparent 36%),
-                radial-gradient(circle at 86% 22%, rgba(46, 203, 171, 0.15), transparent 32%),
-                linear-gradient(130deg, #1a1a3e 0%, #13254b 50%, #0f3460 100%);
-        }
-
-        .hero::before {
-            content: "";
-            position: absolute;
-            inset: auto -120px -120px auto;
-            width: 340px;
-            height: 340px;
-            border-radius: 50%;
-            border: 1px solid rgba(212, 175, 55, 0.25);
-            opacity: 0.7;
-            pointer-events: none;
-        }
-
-        .hero-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.55rem;
-            padding: 0.45rem 0.85rem;
-            border-radius: 999px;
-            font-size: 0.78rem;
-            letter-spacing: 0.02em;
-            text-transform: uppercase;
-            font-weight: 700;
-            color: var(--warm-white);
-            border: 1px solid rgba(212, 175, 55, 0.75);
-            background: rgba(15, 29, 53, 0.55);
-            margin-bottom: 1.3rem;
-        }
-
-        .hero-pill span {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: var(--gold);
-            box-shadow: 0 0 0 5px rgba(212, 175, 55, 0.24);
-        }
-
-        .hero h1 {
-            font-family: var(--serif);
-            font-size: clamp(2rem, 4.8vw, 3.55rem);
-            line-height: 1.16;
-            font-weight: 400;
-            letter-spacing: -0.01em;
-            margin-bottom: 1rem;
-            max-width: 760px;
-        }
-
-        .hero h1 .accent { color: var(--gold-soft); }
-
-        .hero .subhead {
-            max-width: 760px;
-            color: rgba(250, 248, 245, 0.88);
-            font-size: clamp(1rem, 2.2vw, 1.17rem);
-            margin-bottom: 2rem;
-        }
-
-        .hero-actions {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 0.9rem;
-            margin-bottom: 2.2rem;
-        }
-
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            text-decoration: none;
-            border-radius: 999px;
-            font-weight: 700;
-            letter-spacing: 0.01em;
-            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-            cursor: pointer;
-        }
-
-        .btn:hover,
-        .btn:focus-visible {
-            transform: translateY(-2px);
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, #d4af37, #bf9631);
-            color: #181817;
-            padding: 0.88rem 1.35rem;
-            border: 1px solid rgba(212, 175, 55, 0.9);
-            box-shadow: 0 10px 22px rgba(18, 17, 15, 0.2);
-        }
-
-        .btn-primary:hover,
-        .btn-primary:focus-visible {
-            background: linear-gradient(135deg, #e0bf5c, #c89f3a);
-        }
-
-        .btn-secondary {
-            border: 1px solid rgba(212, 175, 55, 0.65);
-            color: var(--warm-white);
-            padding: 0.88rem 1.35rem;
-            background: rgba(15, 29, 53, 0.38);
-        }
-
-        .hero-metrics {
-            display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 0.8rem;
-            max-width: 790px;
-        }
-
-        .hero-metrics .metric {
-            background: rgba(10, 24, 44, 0.54);
-            border: 1px solid rgba(212, 175, 55, 0.23);
-            border-radius: var(--radius-sm);
-            padding: 0.9rem 0.85rem;
-        }
-
-        .metric strong {
-            display: block;
-            font-family: var(--serif);
-            color: var(--gold-soft);
-            font-size: 1.42rem;
-            line-height: 1;
-            margin-bottom: 0.25rem;
-        }
-
-        .metric span {
-            font-size: 0.8rem;
-            color: rgba(250, 248, 245, 0.82);
-        }
-
-        section { padding: 86px 0; }
-
-        .section-kicker {
-            text-transform: uppercase;
-            letter-spacing: 0.18em;
-            font-size: 0.76rem;
-            font-weight: 700;
-            color: #a47f16;
-            margin-bottom: 0.75rem;
-        }
-
-        .section-title {
-            font-family: var(--serif);
-            font-size: clamp(1.75rem, 3.1vw, 2.52rem);
-            color: var(--ink);
-            line-height: 1.22;
-            margin-bottom: 0.8rem;
-        }
-
-        .section-subtitle {
-            max-width: 700px;
-            font-size: 1.05rem;
-            color: var(--muted);
-        }
-
-        .trust-bar {
-            border-top: 1px solid rgba(212, 175, 55, 0.42);
-            border-bottom: 1px solid rgba(212, 175, 55, 0.42);
-            background: linear-gradient(180deg, #f8f3e8 0%, #faf8f5 100%);
-            padding: 2.3rem 0;
-        }
-
-        .trust-label {
-            text-align: center;
-            text-transform: uppercase;
-            letter-spacing: 0.2em;
-            color: #7d6952;
-            font-size: 0.75rem;
-            font-weight: 700;
-            margin-bottom: 1rem;
-        }
-
-        .trust-items {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 0.65rem;
-        }
-
-        .trust-item {
-            border: 1px solid rgba(212, 175, 55, 0.85);
-            color: #5e4b2e;
-            font-size: 0.84rem;
-            font-weight: 600;
-            padding: 0.42rem 0.85rem;
-            border-radius: 999px;
-            background: rgba(255, 252, 246, 0.9);
-        }
-
-        .sentinel-card {
-            margin-top: 2.1rem;
-            background: linear-gradient(145deg, #ffffff 0%, #f8f4ec 100%);
-            border: 1px solid rgba(212, 175, 55, 0.5);
-            border-radius: var(--radius-lg);
-            box-shadow: var(--shadow-2);
-            padding: clamp(1.35rem, 3vw, 2rem);
-            display: grid;
-            grid-template-columns: 1.2fr 1fr;
-            gap: 1.5rem;
-        }
-
-        .sentinel-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            padding: 0.34rem 0.76rem;
-            border-radius: 999px;
-            border: 1px solid rgba(33, 59, 106, 0.3);
-            background: rgba(33, 59, 106, 0.08);
-            color: #1f3967;
-            font-size: 0.74rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            margin-bottom: 0.8rem;
-        }
-
-        .sentinel-title {
-            font-family: var(--serif);
-            color: var(--ink);
-            font-size: clamp(1.35rem, 2.5vw, 1.95rem);
-            margin-bottom: 0.55rem;
-        }
-
-        .sentinel-text {
-            color: #47556c;
-            margin-bottom: 0.95rem;
-        }
-
-        .sentinel-link {
-            color: #0f3460;
-            font-weight: 700;
-            text-decoration: none;
-            border-bottom: 1px solid rgba(15, 52, 96, 0.4);
-        }
-
-        .sentinel-link:hover,
-        .sentinel-link:focus-visible {
-            color: #1f4f83;
-            border-color: rgba(31, 79, 131, 0.6);
-        }
-
-        .sentinel-shot {
-            margin-top: 2.25rem;
-            border-radius: 12px;
-            overflow: hidden;
-            border: 1px solid rgba(15, 29, 53, 0.12);
-            box-shadow: 0 24px 60px -24px rgba(15, 29, 53, 0.45), 0 2px 8px rgba(15, 29, 53, 0.08);
-            background: var(--navy-900);
-        }
-        .sentinel-shot img {
-            display: block;
-            width: 100%;
-            height: auto;
-        }
-        .sentinel-caption {
-            text-align: center;
-            margin-top: 0.9rem;
-            font-size: 0.85rem;
-            color: var(--slate, #6B7B8D);
-            letter-spacing: 0.01em;
-        }
-
-        .proof-grid {
-            list-style: none;
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 0.6rem;
-        }
-
-        .proof-grid li {
-            padding: 0.75rem;
-            border-radius: var(--radius-sm);
-            border: 1px solid #e4dbcc;
-            background: rgba(250, 248, 245, 0.86);
-            color: #3d4e66;
-            font-size: 0.88rem;
-            line-height: 1.45;
-        }
-
-        .proof-grid strong { color: #1f2d45; }
-
-        .pillars {
-            background: linear-gradient(180deg, #fcfaf7 0%, #f5f0e8 100%);
-        }
-
-        .section-head {
-            text-align: center;
-            margin-bottom: 2.8rem;
-        }
-
-        .section-head .section-subtitle {
-            margin: 0 auto;
-        }
-
-        .pillars-grid {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 1.1rem;
-        }
-
-        .pillar-card {
-            position: relative;
-            border: 1px solid #e4dac9;
-            border-radius: var(--radius-md);
-            background: #fffdfa;
-            padding: 1.65rem 1.4rem;
-            box-shadow: 0 8px 26px rgba(18, 25, 36, 0.06);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        .pillar-card:hover,
-        .pillar-card:focus-within {
-            transform: translateY(-3px);
-            box-shadow: 0 16px 34px rgba(18, 25, 36, 0.12);
-        }
-
-        .pillar-lead {
-            position: absolute;
-            right: 1rem;
-            top: 1rem;
-            font-size: 0.68rem;
-            text-transform: uppercase;
-            font-weight: 700;
-            letter-spacing: 0.08em;
-            color: #7d6122;
-            border: 1px solid rgba(212, 175, 55, 0.8);
-            background: rgba(212, 175, 55, 0.16);
-            padding: 0.25rem 0.55rem;
-            border-radius: 6px;
-        }
-
-        .pillar-card h3 {
-            font-family: var(--serif);
-            font-size: 1.35rem;
-            color: var(--ink);
-            line-height: 1.3;
-            margin-bottom: 0.6rem;
-            max-width: 82%;
-        }
-
-        .pillar-card p {
-            color: #4d5d75;
-            font-size: 0.95rem;
-        }
-
-        .pillar-list {
-            list-style: none;
-            margin-top: 1rem;
-        }
-
-        .pillar-list li {
-            position: relative;
-            padding-left: 1.2rem;
-            margin-bottom: 0.45rem;
-            font-size: 0.9rem;
-            color: #394861;
-        }
-
-        .pillar-list li::before {
-            content: "";
-            position: absolute;
-            left: 0;
-            top: 0.5rem;
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background: linear-gradient(140deg, var(--gold), var(--teal));
-        }
-
-        .veristack-trust {
-            background:
-                radial-gradient(circle at 78% 15%, rgba(46, 203, 171, 0.1), transparent 28%),
-                linear-gradient(160deg, #10213d 0%, #0f3460 58%, #1a1a3e 100%);
-            color: var(--warm-white);
-        }
-
-        .veristack-trust .section-title,
-        .veristack-trust .section-subtitle {
-            color: var(--warm-white);
-        }
-
-        .veristack-trust .section-subtitle {
-            color: rgba(250, 248, 245, 0.86);
-        }
-
-        .tier-grid {
-            margin-top: 2rem;
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 1rem;
-        }
-
-        .tier-card {
-            background: rgba(8, 20, 41, 0.43);
-            border: 1px solid rgba(212, 175, 55, 0.4);
-            border-radius: var(--radius-md);
-            padding: 1.25rem;
-            box-shadow: 0 12px 28px rgba(7, 16, 35, 0.24);
-        }
-
-        .tier-label {
-            display: inline-block;
-            color: var(--gold-soft);
-            font-size: 0.77rem;
-            text-transform: uppercase;
-            letter-spacing: 0.09em;
-            font-weight: 700;
-            margin-bottom: 0.48rem;
-        }
-
-        .tier-card h3 {
-            font-family: var(--serif);
-            font-size: 1.4rem;
-            margin-bottom: 0.55rem;
-            line-height: 1.25;
-        }
-
-        .tier-meta {
-            font-weight: 700;
-            color: #f9e9ba;
-            margin-bottom: 0.52rem;
-        }
-
-        .tier-card p {
-            color: rgba(250, 248, 245, 0.85);
-            font-size: 0.94rem;
-        }
-
-        .trust-cta-wrap {
-            margin-top: 1.8rem;
-        }
-
-        .email-capture {
-            background: #f6f1e8;
-            border-top: 1px solid rgba(212, 175, 55, 0.45);
-            border-bottom: 1px solid rgba(212, 175, 55, 0.45);
-        }
-
-        .capture-card {
-            background: #fffdfa;
-            border: 1px solid #e0d3c2;
-            border-radius: var(--radius-lg);
-            padding: clamp(1.3rem, 3vw, 2rem);
-            box-shadow: var(--shadow-2);
-            display: grid;
-            grid-template-columns: 1.05fr 1fr;
-            gap: 1.3rem;
-            align-items: start;
-        }
-
-        .capture-card h3 {
-            font-family: var(--serif);
-            font-size: clamp(1.35rem, 2.2vw, 1.9rem);
-            color: var(--ink);
-            margin-bottom: 0.48rem;
-            line-height: 1.25;
-        }
-
-        .capture-card p {
-            color: #4f6077;
-            font-size: 0.95rem;
-            max-width: 520px;
-        }
-
-        .lead-form {
-            display: grid;
-            gap: 0.8rem;
-        }
-
-        .lead-form label {
-            font-weight: 600;
-            font-size: 0.84rem;
-            color: #33465f;
-        }
-
-        .lead-form input {
-            width: 100%;
-            border-radius: 10px;
-            border: 1px solid #cfbfaa;
-            background: #fff;
-            color: #1f2a3b;
-            padding: 0.75rem 0.86rem;
-            font-size: 0.95rem;
-            font-family: var(--sans);
-        }
-
-        .lead-form input:focus-visible {
-            outline: 2px solid rgba(31, 79, 131, 0.35);
-            outline-offset: 2px;
-            border-color: #8f7f69;
-        }
-
-        .lead-form button {
-            margin-top: 0.35rem;
-            border: 0;
-            font-family: var(--sans);
-            font-size: 0.95rem;
-            padding: 0.82rem 1.2rem;
-            border-radius: 999px;
-            font-weight: 700;
-            background: linear-gradient(135deg, #213b6a, #0f3460);
-            color: #fefcf9;
-            cursor: pointer;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-            box-shadow: 0 10px 20px rgba(20, 30, 49, 0.18);
-        }
-
-        .lead-form button:hover,
-        .lead-form button:focus-visible {
-            transform: translateY(-2px);
-        }
-
-        .small-note {
-            font-size: 0.78rem;
-            color: #6c7b91;
-        }
-
-        .why-grid {
-            margin-top: 1.8rem;
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 1rem;
-        }
-
-        .why-card {
-            border: 1px solid #e4dbce;
-            border-radius: var(--radius-md);
-            background: #fff;
-            padding: 1.45rem;
-            box-shadow: 0 8px 18px rgba(15, 29, 53, 0.05);
-        }
-
-        .why-card h3 {
-            font-size: 1.03rem;
-            color: #1f2d45;
-            margin-bottom: 0.42rem;
-        }
-
-        .why-card p {
-            font-size: 0.94rem;
-            color: #4c5c74;
-        }
-
-        .founder {
-            background: linear-gradient(180deg, #fcfaf7 0%, #f4eee2 100%);
-        }
-
-        .founder-wrap {
-            margin-top: 1.4rem;
-            border-radius: var(--radius-lg);
-            border: 1px solid #e0d5c3;
-            background: #fffdfa;
-            padding: clamp(1.25rem, 3vw, 2.2rem);
-            box-shadow: var(--shadow-2);
-            display: flex;
-            align-items: center;
-            gap: 1.5rem;
-        }
-
-        .founder-avatar {
-            width: 104px;
-            height: 104px;
-            border-radius: 50%;
-            background: linear-gradient(140deg, #1a1a3e, #0f3460);
-            border: 2px solid rgba(212, 175, 55, 0.45);
-            color: #f5e6b7;
-            font-family: var(--serif);
-            font-size: 2rem;
-            display: inline-flex;
-            justify-content: center;
-            align-items: center;
-            flex-shrink: 0;
-        }
-
-        .founder-info h3 {
-            font-family: var(--serif);
-            font-size: 1.72rem;
-            color: var(--ink);
-            margin-bottom: 0.24rem;
-        }
-
-        .founder-role {
-            color: #7b622d;
-            font-weight: 700;
-            margin-bottom: 0.62rem;
-        }
-
-        .founder-info p {
-            color: #45556d;
-            margin-bottom: 0.8rem;
-            max-width: 740px;
-        }
-
-        .founder-contact {
-            font-size: 0.92rem;
-            color: #364962;
-        }
-
-        .cta-section {
-            background:
-                radial-gradient(circle at 14% 22%, rgba(212, 175, 55, 0.18), transparent 35%),
-                linear-gradient(140deg, #1a1a3e 0%, #0f3460 100%);
-            color: var(--warm-white);
-            text-align: center;
-            padding: 86px 0;
-        }
-
-        .cta-section h2 {
-            font-family: var(--serif);
-            font-size: clamp(1.9rem, 4vw, 2.65rem);
-            margin-bottom: 0.8rem;
-        }
-
-        .cta-section p {
-            max-width: 620px;
-            margin: 0 auto 1.6rem;
-            color: rgba(250, 248, 245, 0.9);
-            font-size: 1.06rem;
-        }
-
-        .cta-actions {
-            display: flex;
-            justify-content: center;
-            gap: 0.9rem;
-            flex-wrap: wrap;
-        }
-
-        footer {
-            background: #101c33;
-            color: rgba(250, 248, 245, 0.74);
-            border-top: 1px solid rgba(212, 175, 55, 0.28);
-            padding: 1.15rem 0;
-            font-size: 0.84rem;
-            text-align: center;
-        }
-
-        .reveal {
-            opacity: 0;
-            transform: translateY(16px);
-            transition: opacity 0.65s ease, transform 0.65s ease;
-        }
-
-        .reveal.is-visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            html { scroll-behavior: auto; }
-            * { animation: none !important; transition: none !important; }
-            .reveal { opacity: 1 !important; transform: none !important; }
-        }
-
-        @media (max-width: 960px) {
-            .nav-links { display: none; }
-            .hero { padding-top: 132px; }
-            .hero-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-            .sentinel-card,
-            .capture-card,
-            .tier-grid,
-            .pillars-grid,
-            .why-grid { grid-template-columns: 1fr; }
-            .founder-wrap {
-                flex-direction: column;
-                align-items: flex-start;
-            }
-        }
-
-        @media (max-width: 620px) {
-            .container { width: min(1140px, 100% - 32px); }
-            .hero-actions,
-            .cta-actions { flex-direction: column; align-items: stretch; }
-            .btn { width: 100%; }
-            .hero-metrics { grid-template-columns: 1fr; }
-            .founder-wrap { align-items: center; text-align: center; }
-            .founder-info p,
-            .founder-contact { text-align: left; }
-        }
-        /* ---------- Resources / Insights library ---------- */
-        .resources { background: var(--paper); }
-        .resource-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-            gap: 24px;
-            margin-top: 34px;
-        }
-        .resource-card {
-            display: flex;
-            flex-direction: column;
-            background: var(--white);
-            border: 1px solid var(--border);
-            border-radius: var(--radius-lg);
-            padding: 26px 24px 22px;
-            box-shadow: var(--shadow-2);
-            transition: transform 0.25s ease, box-shadow 0.25s ease;
-        }
-        .resource-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-1); }
-        .resource-type {
-            display: inline-block;
-            font-size: 0.72rem;
-            font-weight: 700;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            color: var(--navy-700);
-            background: rgba(212, 175, 55, 0.14);
-            border-radius: 999px;
-            padding: 5px 12px;
-            margin-bottom: 16px;
-            align-self: flex-start;
-        }
-        .resource-type.gated { color: #8a6d12; background: rgba(212, 175, 55, 0.24); }
-        .resource-card h3 {
-            font-family: var(--serif);
-            font-size: 1.28rem;
-            color: var(--ink);
-            line-height: 1.2;
-            margin: 0 0 10px;
-        }
-        .resource-card p {
-            font-size: 0.95rem;
-            color: var(--text);
-            margin: 0 0 20px;
-            flex-grow: 1;
-        }
-        .resource-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-            font-weight: 700;
-            font-size: 0.95rem;
-            color: var(--navy-700);
-            text-decoration: none;
-            border-bottom: 2px solid var(--gold);
-            padding-bottom: 2px;
-            align-self: flex-start;
-        }
-        .resource-link:hover { color: var(--navy-900); }
-        .resource-featured {
-            grid-column: 1 / -1;
-            background: linear-gradient(150deg, var(--navy-800) 0%, var(--navy-700) 100%);
-            color: var(--white);
-            border: none;
-            display: grid;
-            grid-template-columns: 1.3fr 1fr;
-            gap: 30px;
-            align-items: center;
-            padding: 32px 34px;
-        }
-        .resource-featured .resource-type { color: var(--navy-900); background: var(--gold-soft); }
-        .resource-featured h3 { color: var(--white); font-size: 1.6rem; }
-        .resource-featured p { color: rgba(255,255,255,0.82); }
-        .resource-featured .gate-note { font-size: 0.82rem; color: var(--gold-soft); margin-top: 14px; }
-        .gate-form { display: flex; flex-direction: column; gap: 12px; }
-        .gate-form label {
-            font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em;
-            text-transform: uppercase; color: var(--gold-soft);
-        }
-        .gate-form input {
-            width: 100%; padding: 13px 15px; border-radius: var(--radius-sm);
-            border: 1px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.08);
-            color: var(--white); font-size: 1rem; font-family: var(--sans);
-        }
-        .gate-form input::placeholder { color: rgba(255,255,255,0.5); }
-        .gate-form input:focus { outline: none; border-color: var(--gold); background: rgba(255,255,255,0.14); }
-        .gate-form button {
-            margin-top: 4px; padding: 13px 18px; border: none; cursor: pointer;
-            border-radius: 999px; background: var(--gold); color: var(--navy-900);
-            font-weight: 700; font-size: 0.98rem; font-family: var(--sans);
-            box-shadow: 0 10px 22px rgba(18, 17, 15, 0.2);
-        }
-        .gate-form button:hover { background: var(--gold-soft); }
-        @media (max-width: 720px) {
-            .resource-featured { grid-template-columns: 1fr; }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
 </head>
 <body>
-    <header>
-        <nav class="container" aria-label="Primary navigation">
-            <a href="#" class="logo" aria-label="VeriStack home">
-                <img src="logo.png" alt="VeriStack logo">
-                <span>VeriStack</span>
-            </a>
-            <ul class="nav-links">
-                <li><a href="#proof">Proof</a></li>
-                <li><a href="#resources">Resources</a></li>
-                <li><a href="#services">Services</a></li>
-                <li><a href="#trust">VeriStack Trust</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a class="nav-cta" href="https://cal.com/wale-aderonmu-veristack" target="_blank" rel="noopener noreferrer">Book a Free Readiness Call</a></li>
-            </ul>
-        </nav>
-    </header>
+<x-dc>
+<helmet>
+<title>VeriStack: governed AI agents for regulated finance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#f7f6f2;color:#1b1c1e;font-family:'IBM Plex Sans',sans-serif;-webkit-font-smoothing:antialiased;font-size:16px;line-height:1.5}
+a{color:#1b1c1e;text-decoration-color:#9c9a93;text-underline-offset:3px}
+a:hover{color:#1d4e89;text-decoration-color:#1d4e89}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #1d4e89;outline-offset:2px}
+input::placeholder{color:#76787c}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+</helmet>
 
-    <main>
-        <section class="hero">
-            <div class="container">
-                <p class="hero-pill reveal"><span aria-hidden="true"></span>Aligned with Canada's AI for All National Strategy</p>
-                <h1 class="reveal">Innovate Boldly. <span class="accent">Scale Securely.</span></h1>
-                <p class="subhead reveal">VeriStack helps financial institutions and growth-focused businesses deploy AI systems with governance, control gates, and audit trails built in from day one.</p>
-                <div class="hero-actions reveal">
-                    <!-- TODO: Replace placeholder booking URL with live Calendly or Cal.com scheduling link. -->
-                    <a href="https://cal.com/wale-aderonmu-veristack" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Book a Free Readiness Call</a>
-                    <a href="#proof" class="btn btn-secondary">See Live Proof in Market</a>
-                </div>
-                <div class="hero-metrics reveal" aria-label="VeriStack highlights">
-                    <div class="metric"><strong>10+</strong><span>Years in Financial Services</span></div>
-                    <div class="metric"><strong>3x</strong><span>Faster Than Traditional Firms</span></div>
-                    <div class="metric"><strong>60%</strong><span>Lower Cost Than Big Four Projects</span></div>
-                    <div class="metric"><strong>189</strong><span>Automated Tests in Sentinel</span></div>
-                </div>
-            </div>
-        </section>
+<header style="border-bottom:1px solid #1b1c1e;background:#f7f6f2;position:sticky;top:0;z-index:2">
+  <div style="max-width:1200px;margin:0 auto;padding:12px clamp(16px,4vw,48px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 32px">
+    <a href="#top" style="font-weight:600;font-size:20px;text-decoration:none;letter-spacing:-0.01em">VeriStack</a>
+    <nav style="display:flex;flex-wrap:wrap;gap:4px 24px;font-size:16px;align-items:center">
+      <a href="#proof" style="text-decoration:none" style-hover="{color:'#1d4e89'}">Proof</a>
+      <a href="#gates" style="text-decoration:none">Gate framework</a>
+      <a href="#engagements" style="text-decoration:none">Engagements</a>
+      <a href="#guides" style="text-decoration:none">Field guides</a>
+      <a href="#book" style="text-decoration:none;color:#1d4e89;font-weight:600">Book a readiness call</a>
+    </nav>
+  </div>
+</header>
 
-        <section class="trust-bar" aria-label="Frameworks and standards">
-            <div class="container">
-                <p class="trust-label">Frameworks and Standards We Work With</p>
-                <div class="trust-items reveal">
-                    <span class="trust-item">NIST AI RMF</span>
-                    <span class="trust-item">ISO 42001</span>
-                    <span class="trust-item">OSFI B-13</span>
-                    <span class="trust-item">EU AI Act</span>
-                    <span class="trust-item">SR 11-7</span>
-                </div>
-            </div>
-        </section>
+<main id="top">
+<section style="max-width:1200px;margin:0 auto;padding:48px clamp(16px,4vw,48px) 64px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:48px;align-items:start">
+  <div style="display:flex;flex-direction:column;gap:24px">
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#55575c">For compliance and model risk teams at Canadian financial institutions</div>
+    <h1 style="font-size:clamp(31px,3.6vw,39px);line-height:1.2;font-weight:600;letter-spacing:-0.015em;margin:0;text-wrap:balance">“Our AI agents are in pilot. When OSFI asks who approved each decision, what do we show them?”</h1>
+    <p style="margin:0;max-width:60ch;font-size:17px;text-wrap:pretty">OSFI Guideline E-23 brings AI and machine learning models into model risk management, and takes effect on 1 May 2027.<a href="#sources" style="font-family:'IBM Plex Mono',monospace;font-size:13px;text-decoration:none;color:#1d4e89;vertical-align:super">[1]</a> That is <strong style="font-variant-numeric:tabular-nums">{{ daysLeft }} days</strong> from today.</p>
+    <p style="margin:0;max-width:60ch;font-size:17px;color:#3a3c40;text-wrap:pretty">VeriStack builds AI agent systems with the controls written in, and governs the ones you already run. Every decision passes a named gate and leaves a record your examiner can read.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;padding-top:8px">
+      <a href="#book" style="background:#1d4e89;color:#fff;text-decoration:none;padding:12px 20px;border-radius:2px;font-weight:500" style-hover="{background:'#123459',color:'#fff'}">Book a free 30-minute readiness call</a>
+      <a href="https://sentinel.veristack.ca" style="font-size:16px">See Sentinel running live</a>
+    </div>
+  </div>
 
-        <section id="proof">
-            <div class="container">
-                <p class="section-kicker">Proof in Market</p>
-                <h2 class="section-title">Sentinel: Live AI AML Compliance Platform</h2>
-                <p class="section-subtitle">VeriStack does not stop at strategy. Sentinel is live, screens transactions, and demonstrates governance controls in a production compliance workflow.</p>
-                <hr class="gold-divider" aria-hidden="true">
-
-                <article class="sentinel-card reveal" aria-label="Sentinel proof card">
-                    <div>
-                        <p class="sentinel-badge">Live deployment</p>
-                        <h3 class="sentinel-title">Sentinel is operating today with governance built in.</h3>
-                        <p class="sentinel-text">The platform uses a 6-agent architecture, real transaction screening workflows, and a governance engine with control gates and audit trails. It is aligned for CBN compliant AML operations and demonstrates what regulated AI delivery should look like.</p>
-                        <p><a class="sentinel-link" href="https://sentinel.veristack.ca" target="_blank" rel="noopener noreferrer">Visit sentinel.veristack.ca</a></p>
-                    </div>
-                    <ul class="proof-grid" aria-label="Sentinel capabilities">
-                        <li><strong>6-agent system:</strong> Purpose built for AML compliance orchestration.</li>
-                        <li><strong>Governance engine:</strong> Control gates applied through the full lifecycle.</li>
-                        <li><strong>Audit trails:</strong> Traceability across decisions and escalation paths.</li>
-                        <li><strong>189 automated tests:</strong> Quality and reliability validated continuously.</li>
-                        <li><strong>CBN compliant:</strong> Built for Nigerian banking compliance directives.</li>
-                        <li><strong>Live screening:</strong> Real transaction scenarios evaluated in production.</li>
-                    </ul>
-                </article>
-
-                <figure class="sentinel-shot reveal">
-                    <img src="sentinel-dashboard.png" width="1440" height="700" loading="lazy"
-                         alt="Sentinel live AML compliance dashboard showing transaction volume, flagged activity, open alerts, risk distribution, continuous monitoring, and regulatory alignment with FATF, CBN, NFIU, and human oversight controls.">
-                </figure>
-                <p class="sentinel-caption">Sentinel in production. Live transaction screening, risk scoring, and governance controls, running today at sentinel.veristack.ca.</p>
-            </div>
-        </section>
-
-        <section id="resources" class="resources">
-            <div class="container">
-                <p class="section-kicker">Resources</p>
-                <h2 class="section-title">Insights and field guides</h2>
-                <p class="section-subtitle">Practical guidance on governing agentic AI in regulated industries, drawn from live production systems, not theory. Download the overviews, or get the full field guide.</p>
-                <hr class="gold-divider" aria-hidden="true">
-
-                <div class="resource-grid">
-
-                    <article class="resource-card resource-featured reveal" aria-label="Featured field guide">
-                        <div>
-                            <span class="resource-type gated">eBook, gated</span>
-                            <h3>Governing Agentic AI in Regulated Finance</h3>
-                            <p>A practitioner's field guide to keeping autonomous agents controlled, auditable, and regulator-ready. Includes the seven-gate control model, a worked example, a readiness checklist, and a ninety-day path.</p>
-                            <p class="gate-note">Enter your email and we will send the guide straight to your inbox.</p>
-                        </div>
-                        <form class="gate-form" action="https://formspree.io/f/xpqgvzzg" method="post">
-                            <label for="ebook-name">Name</label>
-                            <input id="ebook-name" name="name" type="text" placeholder="Your name" autocomplete="name" required>
-                            <label for="ebook-email">Work email</label>
-                            <input id="ebook-email" name="email" type="email" placeholder="you@company.com" autocomplete="email" required>
-                            <input type="hidden" name="_subject" value="eBook request: Governing Agentic AI in Regulated Finance">
-                            <input type="hidden" name="resource" value="Governing Agentic AI in Regulated Finance (eBook)">
-                            <input type="hidden" name="_next" value="https://veristack.ca/resources/governing-agentic-ai-regulated-finance-ebook.pdf">
-                            <button type="submit">Send me the guide</button>
-                        </form>
-                    </article>
-
-                    <article class="resource-card reveal" aria-label="Sentinel product overview">
-                        <span class="resource-type">Product overview</span>
-                        <h3>Sentinel Product Overview</h3>
-                        <p>What Sentinel is, how its governed six-agent architecture works, and what live AML compliance delivery looks like in production.</p>
-                        <a class="resource-link" href="resources/sentinel-product-overview.pdf" target="_blank" rel="noopener">Download PDF &rarr;</a>
-                    </article>
-
-                    <article class="resource-card reveal" aria-label="Governance Gate Framework">
-                        <span class="resource-type">Framework</span>
-                        <h3>The Governance Gate Framework</h3>
-                        <p>One reusable seven-gate control model applied across every VeriStack build. The reusable IP behind our approach, proven across four production domains.</p>
-                        <a class="resource-link" href="resources/governance-gate-framework.pdf" target="_blank" rel="noopener">Download PDF &rarr;</a>
-                    </article>
-
-                    <article class="resource-card reveal" aria-label="VeriStack Trust one-pager">
-                        <span class="resource-type">Service overview</span>
-                        <h3>VeriStack Trust</h3>
-                        <p>Governance-as-a-service for organizations adopting agentic AI. Assessment, framework, and retainer tiers explained in one page.</p>
-                        <a class="resource-link" href="resources/veristack-trust-one-pager.pdf" target="_blank" rel="noopener">Download PDF &rarr;</a>
-                    </article>
-
-                </div>
-            </div>
-        </section>
-
-        <section id="services" class="pillars">
-            <div class="container">
-                <div class="section-head">
-                    <p class="section-kicker">What We Do</p>
-                    <h2 class="section-title">Three Pillars of Service</h2>
-                    <p class="section-subtitle">End to end AI agent solutions. From architecture to governance to team enablement.</p>
-                    <hr class="gold-divider" aria-hidden="true">
-                </div>
-
-                <div class="pillars-grid">
-                    <article class="pillar-card reveal">
-                        <h3>Agent System Design &amp; Build</h3>
-                        <p>Multi-agent architectures tailored to your workflows. Loan origination, compliance checks, risk assessment, and beyond.</p>
-                        <ul class="pillar-list">
-                            <li>Custom agent orchestration</li>
-                            <li>API and workflow integration</li>
-                            <li>Production deployment</li>
-                        </ul>
-                    </article>
-
-                    <article class="pillar-card reveal">
-                        <span class="pillar-lead">Lead Pillar</span>
-                        <h3>AI Governance for Agent Systems</h3>
-                        <p>Comprehensive controls, audit trails, and compliance frameworks purpose built for autonomous AI agents in regulated environments.</p>
-                        <ul class="pillar-list">
-                            <li>Agent level audit trails</li>
-                            <li>Regulatory compliance mapping</li>
-                            <li>Risk assessment and controls</li>
-                        </ul>
-                    </article>
-
-                    <article class="pillar-card reveal">
-                        <h3>AI Enablement &amp; Training</h3>
-                        <p>Workshops, executive briefings, and practical programs that build lasting AI capability across your organization.</p>
-                        <ul class="pillar-list">
-                            <li>Executive AI briefings</li>
-                            <li>Technical team upskilling</li>
-                            <li>AI strategy workshops</li>
-                        </ul>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <section id="trust" class="veristack-trust">
-            <div class="container">
-                <p class="section-kicker" style="color:#f5d889;">VeriStack Trust</p>
-                <h2 class="section-title">Governance as a Service for AI for All Readiness</h2>
-                <p class="section-subtitle">A premium governance program that helps institutions move from policy intent to auditable operating controls.</p>
-                <div class="tier-grid">
-                    <article class="tier-card reveal">
-                        <span class="tier-label">Tier 1</span>
-                        <h3>AI Governance Readiness Assessment</h3>
-                        <p class="tier-meta">$5,000. 2 weeks</p>
-                        <p>Rapid assessment of governance maturity, control gaps, risk priorities, and implementation sequence.</p>
-                    </article>
-                    <article class="tier-card reveal">
-                        <span class="tier-label">Tier 2</span>
-                        <h3>Responsible AI Framework Build</h3>
-                        <p class="tier-meta">$12,000 to $18,000. 4 to 6 weeks</p>
-                        <p>Design and deployment of policies, controls, roles, and assurance workflows tailored to your business model.</p>
-                    </article>
-                    <article class="tier-card reveal">
-                        <span class="tier-label">Tier 3</span>
-                        <h3>Governance as a Service Retainer</h3>
-                        <p class="tier-meta">$2,500 to $5,000 per month</p>
-                        <p>Ongoing governance support, oversight reviews, control calibration, and audit preparation as your AI portfolio scales.</p>
-                    </article>
-                </div>
-                <div class="trust-cta-wrap reveal">
-                    <!-- TODO: Replace placeholder booking URL with live Calendly or Cal.com scheduling link. -->
-                    <a href="https://cal.com/wale-aderonmu-veristack" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Book a Free 30-min AI for All Readiness Call</a>
-                </div>
-            </div>
-        </section>
-
-        <section class="email-capture">
-            <div class="container">
-                <article class="capture-card reveal" aria-label="Lead magnet capture form">
-                    <div>
-                        <p class="section-kicker">Free Resource</p>
-                        <h3>AI for All Governance Readiness Checklist</h3>
-                        <p>Get the practical checklist VeriStack uses to evaluate governance readiness before AI systems go live. Built for regulated teams and ambitious operators.</p>
-                    </div>
-                    <div>
-                        <!--
-                          ============ LEAD CAPTURE (Formspree, live) ============
-                          Posts to Formspree endpoint xpqgvzzg. Leads email to the
-                          address on the Formspree account (veristackinc@gmail.com).
-                          =======================================================
-                        -->
-                        <form class="lead-form" action="https://formspree.io/f/xpqgvzzg" method="post">
-                            <input type="hidden" name="_subject" value="New VeriStack Readiness Checklist request">
-                            <input type="text" name="_gotcha" style="display:none">
-                            <div>
-                                <label for="full-name">Name</label>
-                                <input id="full-name" name="name" type="text" autocomplete="name" required>
-                            </div>
-                            <div>
-                                <label for="email-address">Email</label>
-                                <input id="email-address" name="email" type="email" autocomplete="email" required>
-                            </div>
-                            <button type="submit">Send Me the Checklist</button>
-                            <p class="small-note">By submitting, you agree to receive relevant VeriStack updates. You can unsubscribe anytime.</p>
-                        </form>
-                    </div>
-                </article>
-            </div>
-        </section>
-
-        <section id="why">
-            <div class="container">
-                <p class="section-kicker">Why VeriStack</p>
-                <h2 class="section-title">Built for Regulated AI Delivery</h2>
-                <p class="section-subtitle">The focus is clear. Ship governed AI faster with controls that stand up under scrutiny.</p>
-                <div class="why-grid">
-                    <article class="why-card reveal">
-                        <h3>Specialized, Not Generalist</h3>
-                        <p>VeriStack is focused on AI governance and agent systems for regulated financial operations. This specialization drives better outcomes.</p>
-                    </article>
-                    <article class="why-card reveal">
-                        <h3>We Build, Not Just Advise</h3>
-                        <p>The work includes shipped platforms, deployed control gates, and operating audit trails. Not static slide decks.</p>
-                    </article>
-                    <article class="why-card reveal">
-                        <h3>Startup Speed, Enterprise Rigor</h3>
-                        <p>Lean execution model with enterprise level governance discipline. Fast delivery without compromising control quality.</p>
-                    </article>
-                    <article class="why-card reveal">
-                        <h3>Fluent in Regulatory Reality</h3>
-                        <p>Experience across FS operations and governance means practical guidance for OSFI, model risk, and compliance obligations.</p>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <section id="about" class="founder">
-            <div class="container">
-                <p class="section-kicker">Founder</p>
-                <h2 class="section-title">Wale Aderonmu</h2>
-                <div class="founder-wrap reveal">
-                    <div class="founder-avatar" aria-hidden="true">WA</div>
-                    <div class="founder-info">
-                        <h3>Founder and Principal Consultant</h3>
-                        <p class="founder-role">10+ years in Financial Services and AI Governance</p>
-                        <p>Wale bridges regulators and AI builders. From frontline banking to enterprise data and AI governance, his work helps institutions adopt advanced AI safely, with controls, evidence, and confidence.</p>
-                        <p class="founder-contact"><strong>Email:</strong> contact@veristack.ca</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="cta-section" id="contact">
-            <div class="container">
-                <p class="section-kicker" style="color:#f5d889;">Ready to Start</p>
-                <h2>Book a Free Readiness Call</h2>
-                <p>Discuss your AI goals, governance maturity, and next practical steps to deploy secure, auditable AI systems.</p>
-                <div class="cta-actions">
-                    <!-- TODO: Replace placeholder booking URL with live Calendly or Cal.com scheduling link. -->
-                    <a href="https://cal.com/wale-aderonmu-veristack" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Book a Free Readiness Call</a>
-                    <a href="mailto:contact@veristack.ca" class="btn btn-secondary">Email VeriStack</a>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer>
-        <div class="container">
-            <p>&copy; 2026 VeriStack Inc. Innovate Boldly, Scale Securely.</p>
+  <div style="border:1px solid #1b1c1e;background:#fff">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid #1b1c1e;font-family:'IBM Plex Mono',monospace;font-size:13px">
+      <span style="font-weight:500">Sentinel · governance gate log</span>
+      <button onClick="{{ togglePause }}" style="font:inherit;font-size:13px;background:none;border:1px solid #cfccc4;border-radius:2px;padding:4px 8px;cursor:pointer;color:#1b1c1e" style-hover="{borderColor:'#1b1c1e'}">{{ pauseLabel }}</button>
+    </div>
+    <div style="display:grid;grid-template-columns:72px minmax(0,1fr);font-family:'IBM Plex Mono',monospace;font-size:13px;color:#55575c;padding:8px 16px;border-bottom:1px solid #cfccc4">
+      <span>Time</span><span>Gate · case · outcome · decided by</span>
+    </div>
+    <div aria-live="polite">
+      <sc-for list="{{ logRows }}" as="r" hint-placeholder-count="6">
+        <div style="display:grid;grid-template-columns:72px minmax(0,1fr);gap:0;padding:12px 16px;border-bottom:1px solid #e4e2dc;transition:background-color 250ms;background:{{ r.bg }}">
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:13px;font-variant-numeric:tabular-nums;color:#55575c;padding-top:2px">{{ r.time }}</span>
+          <div style="display:flex;flex-direction:column;gap:4px;min-width:0">
+            <div style="display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline"><span style="font-weight:600">{{ r.gate }}</span><span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#55575c">{{ r.ref }}</span></div>
+            <div style="font-size:15px;color:#3a3c40">{{ r.detail }}</div>
+            <div style="display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;font-size:15px"><span style="display:flex;gap:8px;align-items:center;font-weight:500;color:{{ r.color }}"><span style="width:8px;height:8px;border-radius:50%;background:{{ r.color }}"></span>{{ r.outcome }}</span><span style="color:#55575c">{{ r.by }}</span></div>
+          </div>
         </div>
-    </footer>
+      </sc-for>
+    </div>
+    <div style="padding:12px 16px;font-size:13px;color:#55575c;font-family:'IBM Plex Mono',monospace">Sample entries in Sentinel's log format. Case references are not real customers.</div>
+  </div>
+</section>
 
-    <script>
-        (function () {
-            const revealItems = document.querySelectorAll('.reveal');
-            if (!('IntersectionObserver' in window) || revealItems.length === 0) {
-                revealItems.forEach((item) => item.classList.add('is-visible'));
-                return;
-            }
+<section id="proof" style="border-top:1px solid #1b1c1e">
+  <div style="max-width:1200px;margin:0 auto;padding:48px clamp(16px,4vw,48px) 64px;display:flex;flex-wrap:wrap;gap:32px 48px">
+    <div style="flex:1 1 280px;display:flex;flex-direction:column;gap:12px">
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#55575c">01 · Proof</div>
+      <h2 style="font-size:25px;line-height:1.25;font-weight:600;margin:0">Sentinel is our AML compliance platform, live in production.</h2>
+      <p style="margin:0;color:#3a3c40;text-wrap:pretty">It screens transactions, scores risk and routes every decision through the gates below. It was built to Nigerian banking compliance directives, and it is the reference build for every client engagement.</p>
+    </div>
+    <div style="flex:2 1 min(100%,560px);min-width:0;display:flex;flex-direction:column;gap:24px">
+      <dl style="margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-top:1px solid #1b1c1e">
+        <div style="padding:16px 16px 16px 0;border-bottom:1px solid #cfccc4;display:flex;flex-direction:column;gap:4px"><dt style="font-size:31px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.2">7</dt><dd style="margin:0;color:#3a3c40">specialist agents</dd></div>
+        <div style="padding:16px 16px 16px 0;border-bottom:1px solid #cfccc4;display:flex;flex-direction:column;gap:4px"><dt style="font-size:31px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.2">7</dt><dd style="margin:0;color:#3a3c40">governance gates</dd></div>
+        <div style="padding:16px 16px 16px 0;border-bottom:1px solid #cfccc4;display:flex;flex-direction:column;gap:4px"><dt style="font-size:31px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.2">200+</dt><dd style="margin:0;color:#3a3c40">automated tests</dd></div>
+        <div style="padding:16px 16px 16px 0;border-bottom:1px solid #cfccc4;display:flex;flex-direction:column;gap:4px"><dt style="font-size:20px;font-weight:600;line-height:1.55;display:flex;gap:8px;align-items:center;padding:4px 0"><span style="width:8px;height:8px;border-radius:50%;background:#2f7a4a"></span>Live</dt><dd style="margin:0"><a href="https://sentinel.veristack.ca">sentinel.veristack.ca</a></dd></div>
+      </dl>
+      <figure style="margin:0;display:flex;flex-direction:column;gap:8px">
+        <img src="/sentinel-dashboard.png" alt="Sentinel dashboard in production: transaction screening, risk scores and governance gate decisions" style="display:block;width:100%;height:auto;border:1px solid #cfccc4;background:#efede7;font-family:'IBM Plex Mono',monospace;font-size:13px;color:#55575c"></img>
+        <figcaption style="font-size:13px;color:#55575c;font-family:'IBM Plex Mono',monospace">Fig. 1 · Sentinel in production at sentinel.veristack.ca</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
 
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach((entry) => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('is-visible');
-                        observer.unobserve(entry.target);
-                    }
-                });
-            }, {
-                threshold: 0.14,
-                rootMargin: '0px 0px -8% 0px'
-            });
+<section id="gates" style="border-top:1px solid #1b1c1e;background:#fff">
+  <div style="max-width:1200px;margin:0 auto;padding:48px clamp(16px,4vw,48px) 64px;display:flex;flex-wrap:wrap;gap:32px 48px">
+    <div style="flex:1 1 280px;display:flex;flex-direction:column;gap:12px">
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#55575c">02 · Gate framework</div>
+      <h2 style="font-size:25px;line-height:1.25;font-weight:600;margin:0">Seven gates decide what an agent may do on its own.</h2>
+      <p style="margin:0;color:#3a3c40;text-wrap:pretty">Each gate is a written rule enforced in code, so it holds for every decision, not just the ones someone checks. Sentinel runs these same seven gates in production. Mapped to:</p>
+      <ul style="list-style:none;margin:0;padding:0;font-family:'IBM Plex Mono',monospace;font-size:13px;display:flex;flex-direction:column;gap:4px;color:#3a3c40">
+        <li>OSFI E-23</li><li>NIST AI RMF</li><li>ISO/IEC 42001</li><li>SR 26-2 <a href="#sources" style="text-decoration:none;color:#1d4e89">[2]</a></li>
+      </ul>
+    </div>
+    <ol style="flex:2 1 min(100%,560px);min-width:0;list-style:none;margin:0;padding:0;border-top:1px solid #1b1c1e">
+      <li style="display:grid;grid-template-columns:48px minmax(0,1fr);gap:8px 16px;padding:16px 0;border-bottom:1px solid #cfccc4"><span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#55575c;padding-top:3px">G1</span><div style="display:flex;flex-wrap:wrap;gap:4px 24px"><strong style="font-weight:600;flex:0 0 190px">Confidence</strong><span style="flex:1 1 300px;color:#3a3c40">Below 0.7 confidence, a human reviews before anything acts.</span></div></li>
+      <li style="display:grid;grid-template-columns:48px minmax(0,1fr);gap:8px 16px;padding:16px 0;border-bottom:1px solid #cfccc4"><span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#55575c;padding-top:3px">G2</span><div style="display:flex;flex-wrap:wrap;gap:4px 24px"><strong style="font-weight:600;flex:0 0 190px">Materiality</strong><span style="flex:1 1 300px;color:#3a3c40">Above the threshold, extra human review regardless of what the agent concluded.</span></div></li>
+      <li style="display:grid;grid-template-columns:48px minmax(0,1fr);gap:8px 16px;padding:16px 0;border-bottom:1px solid #cfccc4"><span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#55575c;padding-top:3px">G3</span><div style="display:flex;flex-wrap:wrap;gap:4px 24px"><strong style="font-weight:600;flex:0 0 190px">Sanctions block</strong><span style="flex:1 1 300px;color:#3a3c40">A confirmed match is a hard stop.</span></div></li>
+      <li style="display:grid;grid-template-columns:48px minmax(0,1fr);gap:8px 16px;padding:16px 0;border-bottom:1px solid #cfccc4"><span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#55575c;padding-top:3px">G4</span><div style="display:flex;flex-wrap:wrap;gap:4px 24px"><strong style="font-weight:600;flex:0 0 190px">Human in the loop</strong><span style="flex:1 1 300px;color:#3a3c40">The AI may draft a regulatory report, never file it.</span></div></li>
+      <li style="display:grid;grid-template-columns:48px minmax(0,1fr);gap:8px 16px;padding:16px 0;border-bottom:1px solid #cfccc4"><span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#55575c;padding-top:3px">G5</span><div style="display:flex;flex-wrap:wrap;gap:4px 24px"><strong style="font-weight:600;flex:0 0 190px">Escalation chain</strong><span style="flex:1 1 300px;color:#3a3c40">Risk level decides who is told: critical to the compliance officer, high to a senior analyst.</span></div></li>
+      <li style="display:grid;grid-template-columns:48px minmax(0,1fr);gap:8px 16px;padding:16px 0;border-bottom:1px solid #cfccc4"><span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#55575c;padding-top:3px">G6</span><div style="display:flex;flex-wrap:wrap;gap:4px 24px"><strong style="font-weight:600;flex:0 0 190px">KYC escalation</strong><span style="flex:1 1 300px;color:#3a3c40">A failed identity check escalates immediately; an incomplete one is flagged for review.</span></div></li>
+      <li style="display:grid;grid-template-columns:48px minmax(0,1fr);gap:8px 16px;padding:16px 0;border-bottom:1px solid #cfccc4"><span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#55575c;padding-top:3px">G7</span><div style="display:flex;flex-wrap:wrap;gap:4px 24px"><strong style="font-weight:600;flex:0 0 190px">Onboarding</strong><span style="flex:1 1 300px;color:#3a3c40">Every customer is routed to blocked, escalation, review or approved before entering the pipeline.</span></div></li>
+    </ol>
+  </div>
+</section>
 
-            revealItems.forEach((item) => observer.observe(item));
-        })();
-    </script>
+<section id="engagements" style="border-top:1px solid #1b1c1e">
+  <div style="max-width:1200px;margin:0 auto;padding:48px clamp(16px,4vw,48px) 64px;display:flex;flex-direction:column;gap:32px">
+    <div style="display:flex;flex-direction:column;gap:12px;max-width:64ch">
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#55575c">03 · Engagements and fees</div>
+      <h2 style="font-size:25px;line-height:1.25;font-weight:600;margin:0">Fixed scope, published fees, and the gates each one covers.</h2>
+    </div>
+    <div style="border-top:1px solid #1b1c1e">
+      <div style="display:flex;flex-wrap:wrap;gap:16px 32px;padding:24px 0;border-bottom:1px solid #cfccc4">
+        <div style="flex:3 1 320px;display:flex;flex-direction:column;gap:4px"><span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#55575c">Tier 1</span><strong style="font-weight:600;font-size:20px">AI Governance Readiness Assessment</strong><span style="color:#3a3c40">We test your current AI use cases against all seven gates and E-23. You receive a gap register and a remediation plan in priority order.</span></div>
+        <div style="flex:1 1 120px;display:flex;flex-direction:column;gap:4px"><span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#55575c">Duration</span><span style="font-variant-numeric:tabular-nums">2 weeks</span></div>
+        <div style="flex:1 1 120px;display:flex;flex-direction:column;gap:4px"><span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#55575c">Fee (CAD)</span><span style="font-variant-numeric:tabular-nums">$5,000</span></div>
+        <div style="flex:1 1 160px;display:flex;flex-direction:column;gap:4px"><span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#55575c">Gates</span><span style="font-family:'IBM Plex Mono',monospace;font-size:13px;padding-top:3px">G1–G7 reviewed</span></div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:16px 32px;padding:24px 0;border-bottom:1px solid #cfccc4">
+        <div style="flex:3 1 320px;display:flex;flex-direction:column;gap:4px"><span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#55575c">Tier 2</span><strong style="font-weight:600;font-size:20px">Responsible AI Framework Build</strong><span style="color:#3a3c40">Controls, audit trails and regulatory mapping for agents you already run, installed in your environment.</span></div>
+        <div style="flex:1 1 120px;display:flex;flex-direction:column;gap:4px"><span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#55575c">Duration</span><span style="font-variant-numeric:tabular-nums">4 to 6 weeks</span></div>
+        <div style="flex:1 1 120px;display:flex;flex-direction:column;gap:4px"><span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#55575c">Fee (CAD)</span><span style="font-variant-numeric:tabular-nums">$12,000 to $18,000</span></div>
+        <div style="flex:1 1 160px;display:flex;flex-direction:column;gap:4px"><span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#55575c">Gates</span><span style="font-family:'IBM Plex Mono',monospace;font-size:13px;padding-top:3px">G1–G7 implemented</span></div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:16px 32px;padding:24px 0;border-bottom:1px solid #cfccc4">
+        <div style="flex:3 1 320px;display:flex;flex-direction:column;gap:4px"><span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#55575c">Tier 3 · VeriStack Trust</span><strong style="font-weight:600;font-size:20px">Governance as a Service Retainer</strong><span style="color:#3a3c40">Governance as a service. We monitor gate decisions, keep the audit file current and prepare you for supervisory review.</span></div>
+        <div style="flex:1 1 120px;display:flex;flex-direction:column;gap:4px"><span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#55575c">Duration</span><span>Monthly</span></div>
+        <div style="flex:1 1 120px;display:flex;flex-direction:column;gap:4px"><span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#55575c">Fee (CAD)</span><span style="font-variant-numeric:tabular-nums">$2,500 to $5,000 per month</span></div>
+        <div style="flex:1 1 160px;display:flex;flex-direction:column;gap:4px"><span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#55575c">Gates</span><span style="font-family:'IBM Plex Mono',monospace;font-size:13px;padding-top:3px">G1–G7 monitored</span></div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:16px 32px;padding:24px 0;border-bottom:1px solid #cfccc4">
+        <div style="flex:3 1 320px;display:flex;flex-direction:column;gap:4px"><strong style="font-weight:600;font-size:20px">Agent system design and build</strong><span style="color:#3a3c40">Multi-agent systems for origination, compliance checks and risk assessment, from architecture to production deployment.</span></div>
+        <div style="flex:1 1 120px;display:flex;flex-direction:column;gap:4px"><span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#55575c">Duration</span><span>Scoped</span></div>
+        <div style="flex:1 1 120px;display:flex;flex-direction:column;gap:4px"><span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#55575c">Fee (CAD)</span><span>Quoted after scoping</span></div>
+        <div style="flex:1 1 160px;display:flex;flex-direction:column;gap:4px"><span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#55575c">Gates</span><span style="font-family:'IBM Plex Mono',monospace;font-size:13px;padding-top:3px">G1–G7 built in</span></div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:16px 32px;padding:24px 0;border-bottom:1px solid #cfccc4">
+        <div style="flex:3 1 320px;display:flex;flex-direction:column;gap:4px"><strong style="font-weight:600;font-size:20px">AI enablement and training</strong><span style="color:#3a3c40">Executive briefings, technical upskilling and strategy workshops, taught with your own use cases.</span></div>
+        <div style="flex:1 1 120px;display:flex;flex-direction:column;gap:4px"><span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#55575c">Duration</span><span>Half day to 3 days</span></div>
+        <div style="flex:1 1 120px;display:flex;flex-direction:column;gap:4px"><span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#55575c">Fee (CAD)</span><span>Quoted after scoping</span></div>
+        <div style="flex:1 1 160px;display:flex;flex-direction:column;gap:4px"><span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#55575c">Gates</span><span style="font-family:'IBM Plex Mono',monospace;font-size:13px;padding-top:3px">G1–G7 taught</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="guides" style="border-top:1px solid #1b1c1e;background:#fff">
+  <div style="max-width:1200px;margin:0 auto;padding:48px clamp(16px,4vw,48px) 64px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:48px">
+    <div style="display:flex;flex-direction:column;gap:24px">
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#55575c">04 · Field guides</div>
+        <h2 style="font-size:25px;line-height:1.25;font-weight:600;margin:0">Governing agentic AI in regulated finance</h2>
+        <p style="margin:0;color:#3a3c40;max-width:60ch;text-wrap:pretty">How to keep autonomous agents controlled, auditable and ready for regulators. Includes the seven-gate model, a worked example, a readiness checklist and a 90-day plan.</p>
+      </div>
+      <form action="https://formspree.io/f/xpqgvzzg" method="POST" onSubmit="{{ submit }}" noValidate="{{ true }}" style="display:flex;flex-direction:column;gap:16px;border-top:1px solid #1b1c1e;padding-top:16px">
+          <input type="hidden" name="_next" value="https://veristack.ca/resources/governing-agentic-ai-regulated-finance-ebook.pdf"></input>
+          <input type="hidden" name="_subject" value="Field guide request: Governing agentic AI in regulated finance"></input>
+          <label style="display:flex;flex-direction:column;gap:4px"><span style="font-size:15px;font-weight:500">Name</span><input name="name" value="{{ name }}" onChange="{{ setName }}" autoComplete="name" style="font:inherit;padding:12px;border:1px solid #9c9a93;border-radius:2px;background:#f7f6f2;color:#1b1c1e" style-focus="{borderColor:'#1d4e89'}"></input></label>
+          <label style="display:flex;flex-direction:column;gap:4px"><span style="font-size:15px;font-weight:500">Work email</span><input type="email" name="email" value="{{ email }}" onChange="{{ setEmail }}" autoComplete="email" aria-invalid="{{ hasErr }}" placeholder="you@yourbank.ca" style="font:inherit;padding:12px;border:1px solid {{ emailBorder }};border-radius:2px;background:#f7f6f2;color:#1b1c1e"></input>
+            <sc-if value="{{ hasErr }}" hint-placeholder-val="{{ false }}"><span role="alert" style="font-size:15px;color:#b3261e;display:flex;gap:8px;align-items:center"><span style="width:8px;height:8px;border-radius:50%;background:#b3261e;flex:none"></span>{{ err }}</span></sc-if>
+          </label>
+          <button type="submit" style="align-self:flex-start;font:inherit;font-weight:500;background:#1b1c1e;color:#fff;border:0;border-radius:2px;padding:12px 20px;cursor:pointer" style-hover="{background:'#3a3c40'}">Get the guide</button>
+        </form>
+    </div>
+    <div style="display:flex;flex-direction:column">
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#55575c;padding-bottom:12px">Overviews, PDF, no form</div>
+      <a href="/resources/sentinel-product-overview.pdf" style="display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-top:1px solid #1b1c1e;border-bottom:1px solid #cfccc4;text-decoration:none" style-hover="{color:'#1d4e89'}"><span style="display:flex;flex-direction:column;gap:4px"><strong style="font-weight:600">Sentinel product overview</strong><span style="color:#3a3c40;font-size:15px">How the seven-agent system works and how live AML compliance runs in production.</span></span><span style="font-family:'IBM Plex Mono',monospace;font-size:13px;flex:none;padding-top:3px">PDF ↓</span></a>
+      <a href="/resources/governance-gate-framework.pdf" style="display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid #cfccc4;text-decoration:none"><span style="display:flex;flex-direction:column;gap:4px"><strong style="font-weight:600">The VeriStack gate framework</strong><span style="color:#3a3c40;font-size:15px">The seven-gate control model applied to every build, with the rule each gate enforces.</span></span><span style="font-family:'IBM Plex Mono',monospace;font-size:13px;flex:none;padding-top:3px">PDF ↓</span></a>
+      <a href="/resources/veristack-trust-one-pager.pdf" style="display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid #cfccc4;text-decoration:none"><span style="display:flex;flex-direction:column;gap:4px"><strong style="font-weight:600">VeriStack Trust service overview</strong><span style="color:#3a3c40;font-size:15px">What governance as a service includes, month by month.</span></span><span style="font-family:'IBM Plex Mono',monospace;font-size:13px;flex:none;padding-top:3px">PDF ↓</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="book" style="border-top:1px solid #1b1c1e">
+  <div style="max-width:1200px;margin:0 auto;padding:48px clamp(16px,4vw,48px) 64px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:48px">
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#55575c">05 · Readiness call</div>
+      <h2 style="font-size:31px;line-height:1.2;font-weight:600;margin:0;letter-spacing:-0.01em;text-wrap:balance">Bring one AI use case. We walk it through the seven gates with you.</h2>
+      <p style="margin:0;color:#3a3c40;max-width:56ch;text-wrap:pretty">Thirty minutes, free, with Wale Aderonmu, who leads VeriStack and has spent more than ten years in financial services. You leave knowing which gates your use case would fail today and what fixing each one involves.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;padding-top:8px">
+        <a href="https://cal.com/wale-aderonmu-veristack" style="background:#1d4e89;color:#fff;text-decoration:none;padding:12px 20px;border-radius:2px;font-weight:500" style-hover="{background:'#123459',color:'#fff'}">Choose a time</a>
+        <span style="color:#55575c;font-size:15px">Video call, Mountain Time (Calgary)</span>
+      </div>
+    </div>
+    <div style="border:1px solid #1b1c1e;background:#fff">
+      <div style="padding:12px 16px;border-bottom:1px solid #1b1c1e;font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:500">Call worksheet · your use case</div>
+      <div style="display:grid;grid-template-columns:48px minmax(0,1fr);padding:12px 16px;border-bottom:1px solid #e4e2dc;gap:16px"><span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#55575c;padding-top:2px">G1</span><span>What confidence threshold sends it to a person?</span></div>
+      <div style="display:grid;grid-template-columns:48px minmax(0,1fr);padding:12px 16px;border-bottom:1px solid #e4e2dc;gap:16px"><span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#55575c;padding-top:2px">G2</span><span>Which amounts are material enough for extra review?</span></div>
+      <div style="display:grid;grid-template-columns:48px minmax(0,1fr);padding:12px 16px;border-bottom:1px solid #e4e2dc;gap:16px"><span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#55575c;padding-top:2px">G3</span><span>Can a sanctions match be overridden? It should not be.</span></div>
+      <div style="display:grid;grid-template-columns:48px minmax(0,1fr);padding:12px 16px;border-bottom:1px solid #e4e2dc;gap:16px"><span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#55575c;padding-top:2px">G4</span><span>Can it file anything with a regulator without a person?</span></div>
+      <div style="display:grid;grid-template-columns:48px minmax(0,1fr);padding:12px 16px;border-bottom:1px solid #e4e2dc;gap:16px"><span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#55575c;padding-top:2px">G5</span><span>Who is told at each risk level, and how fast?</span></div>
+      <div style="display:grid;grid-template-columns:48px minmax(0,1fr);padding:12px 16px;border-bottom:1px solid #e4e2dc;gap:16px"><span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#55575c;padding-top:2px">G6</span><span>What happens to a failed or incomplete KYC check?</span></div>
+      <div style="display:grid;grid-template-columns:48px minmax(0,1fr);padding:12px 16px;gap:16px"><span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#55575c;padding-top:2px">G7</span><span>Where does each new customer get routed, and who sees it?</span></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="sources" style="border-top:1px solid #1b1c1e;background:#fff">
+  <div style="max-width:1200px;margin:0 auto;padding:32px clamp(16px,4vw,48px) 48px;display:flex;flex-direction:column;gap:24px">
+    <ol style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:13px;color:#55575c;font-family:'IBM Plex Mono',monospace">
+      <li>[1] OSFI, Guideline E-23 Model Risk Management (2027), published 11 September 2025, effective 1 May 2027. <a href="https://www.osfi-bsif.gc.ca">osfi-bsif.gc.ca</a></li>
+      <li>[2] Federal Reserve, FDIC and OCC, SR 26-2, issued 17 April 2026, superseding SR 11-7. <a href="https://www.federalreserve.gov/supervisionreg/srletters/SR2602.htm">federalreserve.gov</a></li>
+    </ol>
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;border-top:1px solid #cfccc4;padding-top:16px;font-size:15px">
+      <span style="font-weight:600">VeriStack</span>
+      <div style="display:flex;flex-wrap:wrap;gap:8px 24px"><a href="https://sentinel.veristack.ca">sentinel.veristack.ca</a><a href="#guides">Field guides</a><a href="#book">Book a readiness call</a></div>
+    </div>
+  </div>
+</footer>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const LOG = [
+  { gate: 'G1 Confidence', ref: 'TX-48213', detail: 'Screening agent scored 0.62, below the 0.7 threshold', outcome: 'Held for human review', by: 'Analyst queue', s: 'hold' },
+  { gate: 'G5 Escalation chain', ref: 'TX-48213', detail: 'Risk rated high after review', outcome: 'Escalated', by: 'Senior Analyst notified', s: 'hold' },
+  { gate: 'G3 Sanctions block', ref: 'TX-48230', detail: 'Counterparty confirmed on sanctions list', outcome: 'Hard stop', by: 'Rule, no override', s: 'stop' },
+  { gate: 'G4 Human in the loop', ref: 'RPT-0311', detail: 'Suspicious transaction report drafted by agent', outcome: 'Awaiting signature', by: 'Compliance Officer', s: 'hold' },
+  { gate: 'G6 KYC escalation', ref: 'CU-1092', detail: 'Identity document check failed', outcome: 'Escalated', by: 'KYC lead notified', s: 'stop' },
+  { gate: 'G7 Onboarding', ref: 'CU-1093', detail: 'All checks complete, low risk', outcome: 'Approved', by: 'Signed off: Compliance Officer', s: 'pass' },
+  { gate: 'G2 Materiality', ref: 'TX-48244', detail: 'Agent cleared it; amount above threshold', outcome: 'Extra review', by: 'Analyst queue', s: 'hold' },
+  { gate: 'G1 Confidence', ref: 'TX-48251', detail: 'Screening agent scored 0.91', outcome: 'Passed, logged', by: 'Agent, within limits', s: 'pass' }
+];
+const COL = { pass: '#2f7a4a', hold: '#8a5a00', stop: '#b3261e' };
+
+class Component extends DCLogic {
+  state = { tick: 0, paused: false, name: '', email: '', err: '', fresh: false };
+  componentDidMount() {
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) this.setState({ paused: true });
+    this.t = setInterval(() => {
+      if (this.state.paused) return;
+      this.setState(s => ({ tick: s.tick + 1, fresh: true }));
+      clearTimeout(this.f); this.f = setTimeout(() => this.setState({ fresh: false }), 900);
+    }, 3200);
+  }
+  componentWillUnmount() { clearInterval(this.t); clearTimeout(this.f); }
+  renderVals() {
+    const { tick, paused, err, fresh } = this.state;
+    const n = LOG.length, base = 9 * 3600 + 14 * 60;
+    const fmt = sec => [Math.floor(sec / 3600), Math.floor(sec / 60) % 60, sec % 60].map(v => String(v).padStart(2, '0')).join(':');
+    const logRows = Array.from({ length: 6 }, (_, i) => {
+      const k = tick - i + 6;
+      const e = LOG[((k % n) + n) % n];
+      return { ...e, time: fmt(base + k * 47), color: COL[e.s], bg: i === 0 && fresh ? '#eef2f7' : 'transparent' };
+    });
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    const daysLeft = Math.max(0, Math.round((new Date(2027, 4, 1) - today) / 86400000));
+    return {
+      logRows, daysLeft,
+      pauseLabel: paused ? 'Resume' : 'Pause',
+      togglePause: () => this.setState(s => ({ paused: !s.paused })),
+      name: this.state.name, email: this.state.email, err, hasErr: !!err,
+      emailBorder: err ? '#b3261e' : '#9c9a93',
+      setName: e => this.setState({ name: e.target.value }),
+      setEmail: e => this.setState({ email: e.target.value, err: '' }),
+      submit: e => {
+        e.preventDefault();
+        const v = this.state.email.trim();
+        if (!v) return this.setState({ err: 'Enter your work email so we can send the guide.' });
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) return this.setState({ err: 'That address is missing an @ or a domain.' });
+        // valid: let the browser post to Formspree
+      }
+    };
+  }
+}
+</script>
 </body>
 </html>
