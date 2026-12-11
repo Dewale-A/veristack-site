@@ -688,29 +688,29 @@ input::placeholder{color:#76787c}
 </section>
 
 <section id="guides" style="border-top:1px solid #0F2551;background:#fff">
-  <div style="max-width:1200px;margin:0 auto;padding:48px clamp(16px,4vw,48px) 64px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:48px">
-    <div style="display:flex;flex-direction:column;gap:24px">
-      <div style="display:flex;flex-direction:column;gap:12px">
-        <div style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#55575c">05 · Field guides</div>
-        <h2 style="font-size:25px;line-height:1.25;font-weight:600;margin:0;color:#0F2551">Governing agentic AI in regulated finance</h2>
-        <p style="margin:0;color:#3a3c40;max-width:60ch;text-wrap:pretty">How to keep autonomous agents controlled, auditable and ready for regulators. Includes the seven-gate model, a worked example, a readiness checklist and a 90-day plan.</p>
-      </div>
-      <form action="https://formspree.io/f/xpqgvzzg" method="POST" sc-camel-on-submit="{{ submit }}" sc-camel-no-validate="{{ true }}" style="display:flex;flex-direction:column;gap:16px;border-top:1px solid #0F2551;padding-top:16px">
-        <input type="hidden" name="_next" value="https://veristack.ca/resources/governing-agentic-ai-regulated-finance-ebook.pdf">
-        <input type="hidden" name="_subject" value="Field guide request: Governing agentic AI in regulated finance">
-        <label style="display:flex;flex-direction:column;gap:4px"><span style="font-size:15px;font-weight:500">Name</span><input name="name" value="{{ name }}" sc-camel-on-change="{{ setName }}" sc-camel-auto-complete="name" style="font:inherit;padding:12px;border:1px solid #9c9a93;border-radius:2px;background:#f7f6f2;color:#1b1c1e" style-focus="{borderColor:'#0F2551'}"></label>
+  <style>#requested{display:none}#requested:target{display:block}</style>
+  <div style="max-width:1200px;margin:0 auto;padding:48px clamp(16px,4vw,48px) 64px;display:flex;flex-direction:column;gap:24px">
+    <div style="display:flex;flex-direction:column;gap:12px;max-width:70ch">
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#55575c">05 · Field guides and overviews</div>
+      <h2 style="font-size:25px;line-height:1.25;font-weight:600;margin:0;color:#0F2551">Request our guides and overviews</h2>
+      <p style="margin:0;color:#3a3c40;text-wrap:pretty">We share these with compliance, risk and technology teams at regulated institutions. Tell us who you are and what you would like, and we will send it to you personally, usually within one business day.</p>
+    </div>
+    <div id="requested" role="status" style="border-left:3px solid #10C7BE;background:#f7f6f2;padding:12px 16px"><strong style="color:#0F2551">Thank you. Your request is in.</strong> We will email you within one business day.</div>
+    <form action="https://formspree.io/f/xpqgvzzg" method="POST" sc-camel-on-submit="{{ submit }}" sc-camel-no-validate="{{ true }}" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:24px 48px;border-top:1px solid #0F2551;padding-top:16px">
+      <input type="hidden" name="_next" value="https://veristack.ca/#requested">
+      <input type="hidden" name="_subject" value="VeriStack document request (approve and send)">
+      <fieldset style="border:0;padding:0;margin:0;display:flex;flex-direction:column"><legend style="font-size:15px;font-weight:500;padding-bottom:8px">Which would you like?</legend><label style="display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-bottom:1px solid #cfccc4;cursor:pointer"><input type="checkbox" name="documents" value="Governing agentic AI in regulated finance" style="margin-top:4px;accent-color:#0F2551"><span style="display:flex;flex-direction:column;gap:2px"><strong style="font-weight:600">Governing agentic AI in regulated finance</strong><span style="color:#3a3c40;font-size:15px">Field guide. The seven-gate model, a worked example, a readiness checklist and a 90-day plan.</span></span></label><label style="display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-bottom:1px solid #cfccc4;cursor:pointer"><input type="checkbox" name="documents" value="Sentinel executive brochure" style="margin-top:4px;accent-color:#0F2551"><span style="display:flex;flex-direction:column;gap:2px"><strong style="font-weight:600">Sentinel executive brochure</strong><span style="color:#3a3c40;font-size:15px">How the seven-agent AML system works and how it runs in production.</span></span></label><label style="display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-bottom:1px solid #cfccc4;cursor:pointer"><input type="checkbox" name="documents" value="The VeriStack gate framework" style="margin-top:4px;accent-color:#0F2551"><span style="display:flex;flex-direction:column;gap:2px"><strong style="font-weight:600">The VeriStack gate framework</strong><span style="color:#3a3c40;font-size:15px">The seven-gate control model applied to every build, with the rule each gate enforces.</span></span></label><label style="display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-bottom:1px solid #cfccc4;cursor:pointer"><input type="checkbox" name="documents" value="VeriStack Trust service overview" style="margin-top:4px;accent-color:#0F2551"><span style="display:flex;flex-direction:column;gap:2px"><strong style="font-weight:600">VeriStack Trust service overview</strong><span style="color:#3a3c40;font-size:15px">What governance as a service includes, month by month.</span></span></label></fieldset>
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <label style="display:flex;flex-direction:column;gap:4px"><span style="font-size:15px;font-weight:500">Name</span><input name="name" value="{{ name }}" sc-camel-on-change="{{ setName }}" sc-camel-auto-complete="name" required style="font:inherit;padding:12px;border:1px solid #9c9a93;border-radius:2px;background:#f7f6f2;color:#1b1c1e"></label>
         <label style="display:flex;flex-direction:column;gap:4px"><span style="font-size:15px;font-weight:500">Work email</span><input type="email" name="email" value="{{ email }}" sc-camel-on-change="{{ setEmail }}" sc-camel-auto-complete="email" aria-invalid="{{ hasErr }}" placeholder="you@yourbank.com" style="font:inherit;padding:12px;border:1px solid {{ emailBorder }};border-radius:2px;background:#f7f6f2;color:#1b1c1e">
           <sc-if value="{{ hasErr }}" hint-placeholder-val="{{ false }}"><span role="alert" style="font-size:15px;color:#b3261e;display:flex;gap:8px;align-items:center"><span style="width:8px;height:8px;border-radius:50%;background:#b3261e;flex:none"></span>{{ err }}</span></sc-if>
         </label>
-        <button type="submit" style="align-self:flex-start;font:inherit;font-weight:500;background:#0F2551;color:#fff;border:0;border-radius:2px;padding:12px 20px;cursor:pointer" style-hover="{background:'#1d3a73'}">Get the guide</button>
-      </form>
-    </div>
-    <div style="display:flex;flex-direction:column">
-      <div style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#55575c;padding-bottom:12px">Overviews, PDF, no form</div>
-      <a href="/resources/sentinel-product-overview.pdf" style="display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-top:1px solid #0F2551;border-bottom:1px solid #cfccc4;text-decoration:none"><span style="display:flex;flex-direction:column;gap:4px"><strong style="font-weight:600">Sentinel product overview</strong><span style="color:#3a3c40;font-size:15px">How the seven-agent system works and how live AML compliance runs in production.</span></span><span style="font-family:'IBM Plex Mono',monospace;font-size:13px;flex:none;padding-top:3px">PDF ↓</span></a>
-      <a href="/resources/governance-gate-framework.pdf" style="display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid #cfccc4;text-decoration:none"><span style="display:flex;flex-direction:column;gap:4px"><strong style="font-weight:600">The VeriStack gate framework</strong><span style="color:#3a3c40;font-size:15px">The seven-gate control model applied to every build, with the rule each gate enforces.</span></span><span style="font-family:'IBM Plex Mono',monospace;font-size:13px;flex:none;padding-top:3px">PDF ↓</span></a>
-      <a href="/resources/veristack-trust-one-pager.pdf" style="display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid #cfccc4;text-decoration:none"><span style="display:flex;flex-direction:column;gap:4px"><strong style="font-weight:600">VeriStack Trust service overview</strong><span style="color:#3a3c40;font-size:15px">What governance as a service includes, month by month.</span></span><span style="font-family:'IBM Plex Mono',monospace;font-size:13px;flex:none;padding-top:3px">PDF ↓</span></a>
-    </div>
+        <label style="display:flex;flex-direction:column;gap:4px"><span style="font-size:15px;font-weight:500">Institution</span><input name="institution" autocomplete="organization" style="font:inherit;padding:12px;border:1px solid #9c9a93;border-radius:2px;background:#f7f6f2;color:#1b1c1e"></label>
+        <label style="display:flex;flex-direction:column;gap:4px"><span style="font-size:15px;font-weight:500">Role <span style="color:#55575c;font-weight:400">(optional)</span></span><input name="role" autocomplete="organization-title" style="font:inherit;padding:12px;border:1px solid #9c9a93;border-radius:2px;background:#f7f6f2;color:#1b1c1e"></label>
+        <button type="submit" style="align-self:flex-start;font:inherit;font-weight:500;background:#0F2551;color:#fff;border:0;border-radius:2px;padding:12px 20px;cursor:pointer" style-hover="{background:'#1d3a73'}">Request documents</button>
+        <p style="margin:0;font-size:13px;color:#55575c">We use your details only to send what you asked for and to follow up once. No mailing list.</p>
+      </div>
+    </form>
   </div>
 </section>
 
@@ -1190,7 +1190,7 @@ class Component extends DCLogic {
       setEmail: e => this.setState({ email: e.target.value, err: '' }),
       submit: e => {
         const v = this.state.email.trim();
-        if (!v) { e.preventDefault(); return this.setState({ err: 'Enter your work email so we can send the guide.' }); }
+        if (!v) { e.preventDefault(); return this.setState({ err: 'Enter your work email so we can send your documents.' }); }
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { e.preventDefault(); return this.setState({ err: 'That address is missing an @ or a domain.' }); }
       }
     };
@@ -1199,4 +1199,5 @@ class Component extends DCLogic {
 </script>
 
 
+<script>(function(){if(location.hash!=="#requested")return;var n=0,t=setInterval(function(){var el=document.getElementById("requested");if(el){el.style.display="block";el.scrollIntoView({block:"center"});clearInterval(t)}if(++n>50)clearInterval(t)},200)})();</script>
 </body></html>
